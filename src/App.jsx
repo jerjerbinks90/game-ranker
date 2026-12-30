@@ -830,6 +830,62 @@ export default function App() {
   SCORES.forEach((s) => (buckets[s] || []).forEach((_, i) => { ranks[`${s}-${i}`] = r++; }));
   const totalRanked = r - 1;
 
+  // ─── Export list ────────────────────────────────────────
+
+  const exportList = () => {
+    const lines = [];
+    const divider = "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━";
+    let rank = 1;
+
+    SCORES.forEach((score) => {
+      const games = buckets[score] || [];
+      if (games.length === 0) return;
+
+      lines.push("");
+      lines.push(divider);
+      lines.push(`  ${score.toFixed(1)}`);
+      lines.push(divider);
+      lines.push("");
+
+      games.forEach((name) => {
+        const plays = playCounts[name];
+        const playStr = plays > 0 ? `  (${plays} plays)` : "";
+        lines.push(`  #${rank}  ${name}${playStr}`);
+        rank++;
+      });
+    });
+
+    if (lines.length === 0) {
+      setImportStatus("error");
+      setImportMessage("No ranked games to export.");
+      return;
+    }
+
+    const header = [
+      divider,
+      `  GAME RANKINGS  —  ${totalRanked} games`,
+      divider,
+    ];
+
+    const text = [...header, ...lines, "", ""].join("\n");
+
+    navigator.clipboard.writeText(text).then(() => {
+      setImportStatus("success");
+      setImportMessage("Ranked list copied to clipboard!");
+    }).catch(() => {
+      // Fallback: download as file
+      const blob = new Blob([text], { type: "text/plain" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "game-rankings.txt";
+      a.click();
+      URL.revokeObjectURL(url);
+      setImportStatus("success");
+      setImportMessage("Ranked list downloaded as game-rankings.txt");
+    });
+  };
+
   // ─── Render bucket ──────────────────────────────────────
 
   const renderBucket = (bucket, label, color, isUnrankedBucket = false) => {
@@ -1052,6 +1108,15 @@ export default function App() {
               fontFamily: "'Space Mono', monospace", fontSize: 11, letterSpacing: 0.5,
             }}>
               PUSH
+            </button>
+            <button onClick={exportList} style={{
+              background: "#f5f0e8",
+              border: "1px solid #d0c8b8",
+              borderRadius: 8, color: "#8a7a5a",
+              padding: "6px 10px", cursor: "pointer",
+              fontFamily: "'Space Mono', monospace", fontSize: 11, letterSpacing: 0.5,
+            }}>
+              EXPORT
             </button>
             <button onClick={() => setShowAccount(!showAccount)} style={{
               background: showAccount ? "#edf3f7" : "#f5f0e8",
