@@ -1063,8 +1063,8 @@ export default function App() {
       `}</style>
 
       <div ref={headerRef} style={{ padding: "18px 16px 14px", background: "#fff", borderBottom: "2px solid #e8e0d0", position: "sticky", top: 0, zIndex: 50, boxShadow: "0 2px 8px rgba(0,0,0,0.06)" }}>
-        <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: 12 }}>
-          <div style={{ fontFamily: "'Playfair Display', serif", color: "#2a2018", fontSize: 22, fontWeight: 700, letterSpacing: 0.5 }}>
+        <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: 12, gap: 8 }}>
+          <div style={{ fontFamily: "'Playfair Display', serif", color: "#2a2018", fontSize: 22, fontWeight: 700, letterSpacing: 0.5, flexShrink: 0 }}>
             Game Ranker
             {totalRanked > 0 && (
               <span style={{ fontFamily: "'Space Mono', monospace", fontSize: 11, color: "#bbb", marginLeft: 12, fontWeight: 400 }}>
@@ -1072,7 +1072,7 @@ export default function App() {
               </span>
             )}
           </div>
-          <div style={{ display: "flex", gap: 6 }}>
+          <div style={{ display: "flex", gap: 6, flexWrap: "wrap", justifyContent: "flex-end" }}>
             <button onClick={() => { setShowSearch(!showSearch); if (showSearch) setSearchQuery(""); else setTimeout(() => searchInputRef.current?.focus(), 100); }} style={{
               background: showSearch ? "#fdf6e0" : "#f5f0e8",
               border: `1px solid ${showSearch ? "#e8d898" : "#d0c8b8"}`,
