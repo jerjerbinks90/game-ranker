@@ -835,23 +835,15 @@ export default function App() {
   const exportList = () => {
     const lines = [];
     const divider = "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━";
-    let rank = 1;
 
     SCORES.forEach((score) => {
       const games = buckets[score] || [];
       if (games.length === 0) return;
 
       lines.push("");
-      lines.push(divider);
-      lines.push(`  ${score.toFixed(1)}`);
-      lines.push(divider);
-      lines.push("");
-
+      lines.push(`── ${score.toFixed(1)} ──`);
       games.forEach((name) => {
-        const plays = playCounts[name];
-        const playStr = plays > 0 ? `  (${plays} plays)` : "";
-        lines.push(`  #${rank}  ${name}${playStr}`);
-        rank++;
+        lines.push(name);
       });
     });
 
@@ -862,9 +854,7 @@ export default function App() {
     }
 
     const header = [
-      divider,
-      `  GAME RANKINGS  —  ${totalRanked} games`,
-      divider,
+      `GAME RANKINGS — ${totalRanked} games`,
     ];
 
     const text = [...header, ...lines, "", ""].join("\n");
